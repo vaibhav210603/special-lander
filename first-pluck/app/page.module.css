@@ -1,1 +1,356 @@
-/* unused */
+.navContainer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  justify-content: center;
+}
+.navCta {
+  display: flex;
+  justify-content: flex-end;
+}
+@media (max-width: 900px) {
+  .navContainer {
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+  }
+  .navLinks {
+    display: none;
+  }
+  .navCta {
+    justify-content: center;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: 
+    "header stage"
+    "body stage";
+  gap: 48px;
+  align-items: center;
+}
+
+.heroHeader { grid-area: header; }
+.heroStageWrapper { grid-area: stage; }
+.heroBody { grid-area: body; }
+
+.heroStage {
+  position: relative;
+  width: min(720px, 95%);
+  height: min(720px, 70vh);
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.heroBadges, .heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 900px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      "header"
+      "stage"
+      "body";
+    text-align: center;
+    gap: 32px;
+  }
+
+  .heroStage {
+    height: min(480px, 55vh);
+    width: 95%;
+  }
+  
+  .heroBadges, .heroCtas {
+    justify-content: center;
+  }
+
+  .heroBody p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .heroTitle {
+    font-size: clamp(48px, 12vw, 80px) !important;
+  }
+}
+
+.section {
+  padding: 140px 0;
+}
+@media (max-width: 900px) {
+  .section {
+    padding: 60px 0;
+  }
+}
+
+.heritageGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 80px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .heritageGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .heritageYear {
+    position: relative !important;
+    top: 0 !important;
+    text-align: center;
+  }
+}
+
+.gardenGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.gardenFacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.gardenFactItem {
+  padding: 22px 24px;
+}
+.gardenFactItem:nth-child(2n+1) {
+  border-right: 1px solid var(--line);
+}
+.gardenFactItem:nth-child(n+3) {
+  border-top: 1px solid var(--line);
+}
+
+.showMoreBtn {
+  display: none;
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-top: none;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+.showMoreBtn span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.rotate180 {
+  transform: rotate(180deg);
+}
+.showMoreBtn:hover {
+  background: var(--paper-2);
+  color: var(--gold-bright);
+}
+
+@media (max-width: 900px) {
+  .gardenGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .gardenFacts {
+    grid-template-columns: 1fr;
+  }
+  .gardenFactItem {
+    border-right: none !important;
+    border-top: none !important;
+    border-bottom: 1px solid var(--line);
+  }
+  .gardenFactItem:last-child {
+    border-bottom: none;
+  }
+  .mobileHidden {
+    display: none !important;
+  }
+  .showMoreBtn {
+    display: flex !important;
+  }
+}
+
+.tastingGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .tastingGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .tastingGrid > div:first-child {
+    order: 2;
+  }
+  .tastingGrid > div:last-child {
+    order: 1;
+  }
+}
+
+.ritualTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 80px;
+}
+.ritualGrid {
+  display: flex;
+  overflow-x: auto;
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.ritualGrid::-webkit-scrollbar {
+  display: none;
+}
+.ritualStep {
+  flex: 0 0 25%;
+  min-width: 300px;
+  scroll-snap-align: start;
+}
+.ritualStats {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+}
+@media (max-width: 900px) {
+  .ritualTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .ritualGrid {
+    /* remains flex from base style */
+  }
+  .ritualStep {
+    border-right: none !important;
+    border-bottom: 1px solid var(--line) !important;
+    min-height: auto !important;
+    padding: 30px 20px !important;
+    flex: 0 0 85%; /* Shows a peek of the next slide on mobile */
+    min-width: 280px;
+  }
+  .ritualStats {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.journalTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 60px;
+}
+.journalGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+@media (max-width: 900px) {
+  .journalTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .journalGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 56px;
+}
+@media (max-width: 900px) {
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.placeholderImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--paper-3);
+}
+
+.scrollArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  backdrop-filter: blur(8px);
+}
+.scrollArrow:hover {
+  border-color: var(--gold);
+  background: var(--paper);
+  transform: translateY(-50%) scale(1.05);
+}
+.prevArrow { left: -25px; }
+.nextArrow { right: -25px; }
+
+@media (max-width: 900px) {
+  .scrollArrow {
+    top: auto;
+    bottom: -20px;
+    transform: none;
+    width: 40px;
+    height: 40px;
+    border-color: var(--line);
+    background: var(--paper);
+  }
+  .scrollArrow:hover {
+    transform: scale(1.05);
+  }
+  .prevArrow { left: 50%; margin-left: -50px; }
+  .nextArrow { right: 50%; margin-right: -50px; }
+  
+  .ritualGrid {
+    padding-bottom: 40px; /* Space for arrows at bottom */
+  }
+}

@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import styles from './page.module.css';
 
 const BUY_URL = "https://temiteaestate.com/collections/bs/products/firstpluck-nat";
 
@@ -33,14 +34,12 @@ function Nav(){
       borderBottom: scrolled ? '1px solid var(--line)' : '1px solid transparent',
       transition:'all 0.4s ease'
     }}>
-      <div className="container" style={{display:'grid',gridTemplateColumns:'1fr auto 1fr',alignItems:'center',gap:24}}>
-        {/* logo */}
-        <div style={{display:'flex',alignItems:'baseline',gap:12}}>
-          <span className="serif" style={{fontSize:32,color:'var(--gold)',letterSpacing:'-0.01em',fontWeight:500,fontStyle:'italic'}}>TemiTea</span>
-          <span className="mono" style={{color:'var(--muted)',fontSize:9}}>EST. 1969</span>
+      <div className={`container ${styles.navContainer}`}>
+        <div style={{display:'flex',alignItems:'center'}}>
+          <img src="/temitea.png" alt="Temi Tea Logo" style={{height: 44, width: 'auto'}} />
         </div>
         {/* centered links */}
-        <div style={{display:'flex',alignItems:'center',gap:44,justifyContent:'center'}}>
+        <div className={styles.navLinks}>
           {['Provenance','Our Story','Tasting Notes','Brew Guide'].map(s=>(
             <a key={s} href={'#'+s.toLowerCase().replace(' ','-')} style={{
               fontSize:12,letterSpacing:'0.22em',color:'var(--ink)',textTransform:'uppercase',fontWeight:500
@@ -48,13 +47,14 @@ function Nav(){
           ))}
         </div>
         {/* pill CTA right */}
-        <div style={{display:'flex',justifyContent:'flex-end'}}>
+        <div className={styles.navCta}>
           <a href={BUY_URL} target="_blank" rel="noreferrer" style={{
             fontSize:12,letterSpacing:'0.24em',textTransform:'uppercase',
             color:'#f6ecd6',background:'var(--wine)',
             padding:'18px 32px',fontWeight:500,
             borderRadius:999,
-            border:'1px solid var(--wine)'
+            border:'1px solid var(--wine)',
+            whiteSpace: 'nowrap'
           }}>Order Special</a>
         </div>
       </div>
@@ -64,19 +64,10 @@ function Nav(){
 
 /* -------------------------------------------------- PRODUCT STAGE (seal treatment) */
 function ProductStage(){
-  // tagline litany — rides the ring (long enough to wrap the perimeter ~2x)
   const litany = " ✦ TEMI TEA SPECIAL ✦ SIP THE LEAF ✦ HAND-PLUCKED SPRING FLUSH ✦ ORGANIC ORTHODOX BLACK TEA ✦ ";
 
   return (
-    <div style={{
-      position:'relative',
-      width:'min(720px, 95%)',
-      height:'min(720px, 82vh)',
-      margin:'0 auto',
-      display:'grid',
-      placeItems:'center'
-    }}>
-      {/* 1 — INNER GLOW DISC */}
+    <div className={styles.heroStage}>
       <div style={{
         position:'absolute',
         width:'92%',height:'92%',
@@ -86,7 +77,6 @@ function ProductStage(){
         pointerEvents:'none'
       }}/>
 
-      {/* 2a — DASHED OUTER HINT RING (very faint, fixed) */}
       <div style={{
         position:'absolute',
         width:'104%',height:'104%',
@@ -95,7 +85,6 @@ function ProductStage(){
         pointerEvents:'none'
       }}/>
 
-      {/* 2 — HAIRLINE RING + dots (rotates) */}
       <div style={{
         position:'absolute',
         width:'100%',height:'100%',
@@ -107,14 +96,12 @@ function ProductStage(){
           borderRadius:'50%',
           border:'1px solid rgba(42,31,18,0.28)'
         }}/>
-        {/* 3 o'clock dot — bright gold */}
         <div style={{
           position:'absolute',top:'50%',right:-5,transform:'translateY(-50%)',
           width:9,height:9,borderRadius:'50%',
           background:'var(--gold-bright)',
           boxShadow:'0 0 0 3px var(--paper)'
         }}/>
-        {/* 9 o'clock dot — wine */}
         <div style={{
           position:'absolute',top:'50%',left:-5,transform:'translateY(-50%)',
           width:9,height:9,borderRadius:'50%',
@@ -123,7 +110,6 @@ function ProductStage(){
         }}/>
       </div>
 
-      {/* 3 — CURVED TEXT RING (rotates) */}
       <svg viewBox="0 0 600 600" style={{
         position:'absolute',width:'100%',height:'100%',
         animation:'spin 60s linear infinite',
@@ -146,7 +132,6 @@ function ProductStage(){
         </text>
       </svg>
 
-      {/* 4 — PRODUCT IMAGE (top, tilted) */}
       <img src="/assets/first-pluck-pack-v2.png" alt="Temi Tea First Pluck packaging"
         style={{
           position:'relative',
@@ -159,7 +144,6 @@ function ProductStage(){
           filter:'drop-shadow(-14px 22px 32px rgba(42,31,18,0.26)) drop-shadow(0 60px 80px rgba(42,31,18,0.18))'
         }}/>
 
-      {/* 5 — SIKKIM ORGANIC SEAL — overlaps top-left of rim */}
       <div style={{
         position:'absolute',
         top:'4%', left:'6%',
@@ -180,7 +164,6 @@ function ProductStage(){
             <textPath href="#orgRing" startOffset="0">{'SIKKIM TEA ✦ ORGANIC ✦ SIKKIM TEA ✦ ORGANIC ✦ '}</textPath>
           </text>
         </svg>
-        {/* center leaf glyph */}
         <svg width="42" height="42" viewBox="0 0 42 42" fill="none" style={{position:'relative'}}>
           <path d="M21 6 C 12 14, 10 26, 21 36 C 32 26, 30 14, 21 6 Z" fill="#f6ecd6"/>
           <path d="M21 10 L21 32" stroke="#2f5d3a" strokeWidth="1.2"/>
@@ -188,7 +171,6 @@ function ProductStage(){
         </svg>
       </div>
 
-      {/* 6 — Tiny fixed labels along the rim (don't rotate) */}
       <div className="mono" style={{
         position:'absolute', top:'50%', right:-14, transform:'translateY(-50%)',
         color:'var(--ink-2)', background:'var(--paper)',
@@ -208,16 +190,13 @@ function ProductStage(){
 function Hero(){
   return (
     <section style={{position:'relative',minHeight:'100vh',paddingTop:130,paddingBottom:60,overflow:'hidden'}}>
-      {/* warm ambient light */}
       <div style={{position:'absolute',top:-200,right:-200,width:900,height:900,
         background:'radial-gradient(circle, rgba(247,189,57,0.20), transparent 60%)',pointerEvents:'none'}}/>
 
       <div className="container" style={{position:'relative'}}>
-        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:48,alignItems:'start'}}>
-          {/* LEFT */}
-          <div style={{paddingTop:24}}>
-            {/* pill badges */}
-            <div style={{display:'flex',flexWrap:'wrap',gap:14,marginBottom:48}}>
+        <div className={styles.heroGrid}>
+          <div className={styles.heroHeader}>
+            <div className={styles.heroBadges}>
               <span style={{
                 display:'inline-flex',alignItems:'center',gap:10,
                 padding:'10px 18px',borderRadius:999,
@@ -237,8 +216,7 @@ function Hero(){
               </span>
             </div>
 
-            {/* Headline */}
-            <h1 className="serif" style={{
+            <h1 className={`serif ${styles.heroTitle}`} style={{
               fontSize:'clamp(64px, 8.4vw, 124px)',
               lineHeight:0.94,
               margin:'0 0 32px',
@@ -246,18 +224,24 @@ function Hero(){
               letterSpacing:'-0.025em',
               color:'var(--ink)'
             }}>
-              The Taste of<br/>
-              a <em style={{color:'var(--wine)',fontStyle:'italic',fontWeight:500}}>Distant</em><br/>
-              Saga.
+              Temi Tea<br/>
+               <em style={{color:'var(--wine)',fontStyle:'italic',fontWeight:500}}>First Pluck</em><br/>
+              
             </h1>
 
             <div className="serif" style={{
               fontSize:34,fontStyle:'italic',color:'var(--ink-2)',
               margin:'0 0 36px',letterSpacing:'-0.01em',fontWeight:400,lineHeight:1.15
             }}>
-              — Temi Tea First Pluck, Loose Leaf —
+              — The Taste of a Distant Saga
             </div>
+          </div>
 
+          <div className={styles.heroStageWrapper}>
+            <ProductStage/>
+          </div>
+
+          <div className={styles.heroBody}>
             <p style={{
               fontSize:18,lineHeight:1.6,color:'var(--ink-2)',
               maxWidth:540,fontWeight:300,margin:'0 0 48px'
@@ -267,8 +251,7 @@ function Hero(){
               of the last Himalayan kingdom — a refined golden liquor with a light floral finish.
             </p>
 
-            {/* pill CTAs */}
-            <div style={{display:'flex',gap:14,alignItems:'center',flexWrap:'wrap'}}>
+            <div className={styles.heroCtas}>
               <a href={BUY_URL} target="_blank" rel="noreferrer" style={{
                 display:'inline-flex',alignItems:'center',gap:14,
                 background:'var(--wine)',color:'#f6ecd6',
@@ -289,22 +272,20 @@ function Hero(){
               </a>
             </div>
           </div>
-
-          {/* RIGHT */}
-          <ProductStage/>
         </div>
       </div>
     </section>
   );
 }
 
+
 /* -------------------------------------------------- HERITAGE */
 function Heritage(){
   return (
-    <section id="the-estate" style={{padding:'140px 0',background:'var(--paper-2)',position:'relative',borderTop:'1px solid var(--line)'}}>
+    <section id="the-estate" className={`${styles.section} ${styles.heritageSection}`} style={{background:'var(--paper-2)',position:'relative',borderTop:'1px solid var(--line)'}}>
       <div className="container">
-        <div style={{display:'grid',gridTemplateColumns:'auto 1fr',gap:80,alignItems:'start'}}>
-          <div style={{position:'sticky',top:120}}>
+        <div className={styles.heritageGrid}>
+          <div className={styles.heritageYear} style={{position:'sticky',top:120}}>
             <div className="serif" style={{
               fontSize:140,lineHeight:0.95,color:'var(--gold)',fontStyle:'italic',fontWeight:400,letterSpacing:'-0.03em'
             }}>1969</div>
@@ -346,6 +327,7 @@ function Heritage(){
 
 /* -------------------------------------------------- GARDEN */
 function Garden(){
+  const [isExpanded, setIsExpanded] = useState(false);
   const facts = [
     ['Estate', 'Temi Tea Garden, South Sikkim'],
     ['Location', 'Namchi · Tendong Hill range'],
@@ -357,9 +339,9 @@ function Garden(){
     ['Organic since', '2008 · IMO Switzerland']
   ];
   return (
-    <section id="first-pluck" style={{padding:'140px 0',background:'var(--paper)',position:'relative'}}>
+    <section id="first-pluck" className={styles.section} style={{background:'var(--paper)',position:'relative'}}>
       <div className="container">
-        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:80}}>
+        <div className={styles.gardenGrid}>
           <div style={{position:'relative'}}>
             <div style={{
               aspectRatio:'4/5',
@@ -372,12 +354,12 @@ function Garden(){
                 linear-gradient(180deg, var(--paper-3) 0%, var(--paper-2) 100%)`,
               border:'1px solid var(--line)',
               display:'flex',alignItems:'center',justifyContent:'center',
-              position:'relative'
+              position:'relative',
+              overflow:'hidden'
             }}>
-              <div style={{textAlign:'center'}}>
-                <div className="mono" style={{color:'var(--gold)',marginBottom:8}}>[ image · 4×5 ]</div>
-                <div className="serif" style={{fontSize:22,color:'var(--ink-2)',fontStyle:'italic'}}>Misty rows at first light<br/>— Temi, South Sikkim</div>
-              </div>
+              {/* IMAGE PLACEHOLDER REPLACEMENT */}
+              <img src="/assets/garden-mist.png" alt="Misty rows at first light - Temi, South Sikkim" className={styles.placeholderImage} style={{ position: 'absolute', inset: 0 }} />
+              
               {[[0,0,'tl'],[0,1,'tr'],[1,0,'bl'],[1,1,'br']].map(([y,x,id])=>(
                 <span key={id} style={{position:'absolute',width:18,height:18,
                   borderTop: y===0?'1px solid var(--gold)':'none',
@@ -385,7 +367,7 @@ function Garden(){
                   borderLeft: x===0?'1px solid var(--gold)':'none',
                   borderRight: x===1?'1px solid var(--gold)':'none',
                   top:y===0?-1:'auto',bottom:y===1?-1:'auto',
-                  left:x===0?-1:'auto',right:x===1?-1:'auto'}}/>
+                  left:x===0?-1:'auto',right:x===1?-1:'auto', zIndex: 10}}/>
               ))}
             </div>
             <div className="mono" style={{marginTop:14,color:'var(--muted)',letterSpacing:'0.18em'}}>
@@ -405,18 +387,22 @@ function Garden(){
               top notes.
             </p>
 
-            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:0,border:'1px solid var(--line)',background:'var(--paper)'}}>
+            <div className={styles.gardenFacts}>
               {facts.map(([k,v],i)=>(
-                <div key={k} style={{
-                  padding:'22px 24px',
-                  borderRight: i%2===0 ? '1px solid var(--line)' : 'none',
-                  borderTop: i>=2 ? '1px solid var(--line)' : 'none'
-                }}>
+                <div key={k} className={`${styles.gardenFactItem} ${(!isExpanded && i >= 3) ? styles.mobileHidden : ''}`}>
                   <div className="mono" style={{color:'var(--gold)',marginBottom:6,fontSize:9.5}}>{k}</div>
                   <div className="serif" style={{fontSize:18,color:'var(--ink)',fontStyle:'italic',fontWeight:500,letterSpacing:'-0.01em'}}>{v}</div>
                 </div>
               ))}
             </div>
+
+            <button 
+              onClick={() => setIsExpanded(!isExpanded)}
+              className={`${styles.showMoreBtn} mono`}
+            >
+              {isExpanded ? 'Show Less' : `Show ${facts.length - 3} More Details`}
+              <span className={isExpanded ? styles.rotate180 : ''}>↓</span>
+            </button>
           </div>
         </div>
       </div>
@@ -435,7 +421,7 @@ function Tasting(){
     {n:'Sweet finish',v:84,d:'Lingering, mineral'}
   ];
   return (
-    <section id="tasting" style={{padding:'140px 0',background:'var(--paper-2)',position:'relative',borderTop:'1px solid var(--line)'}}>
+    <section id="tasting" className={styles.section} style={{background:'var(--paper-2)',position:'relative',borderTop:'1px solid var(--line)'}}>
       <div className="container">
         <div style={{maxWidth:720,marginBottom:80}}>
           <div className="mono" style={{color:'var(--gold)',marginBottom:18}}>III · The Cup</div>
@@ -448,7 +434,7 @@ function Tasting(){
           </p>
         </div>
 
-        <div style={{display:'grid',gridTemplateColumns:'1.1fr 1fr',gap:80,alignItems:'start'}}>
+        <div className={styles.tastingGrid}>
           <div>
             <div className="mono" style={{color:'var(--gold)',marginBottom:24}}>Flavour Profile · panel of six</div>
             <div style={{display:'flex',flexDirection:'column',gap:22}}>
@@ -466,9 +452,9 @@ function Tasting(){
             </div>
           </div>
 
-          <div>
-            <div className="mono" style={{color:'var(--gold)',marginBottom:24}}>Liquor · Pale amber · Bright</div>
-            <div style={{position:'relative',aspectRatio:'1/1',display:'flex',alignItems:'center',justifyContent:'center'}}>
+          <div style={{maxWidth: 440, margin: '0 auto', width: '100%'}}>
+            <div className="mono" style={{color:'var(--gold)',marginBottom:24,textAlign:'center'}}>Liquor · Pale amber · Bright</div>
+            <div style={{position:'relative',aspectRatio:'1/1',display:'flex',alignItems:'center',justifyContent:'center',width:'100%'}}>
               {[0.95,0.78,0.6,0.42].map((s,i)=>(
                 <div key={i} style={{
                   position:'absolute',
@@ -491,13 +477,15 @@ function Tasting(){
                 ['12','Aroma'],['3','Body'],['6','Finish'],['9','Brightness']
               ].map(([pos,lbl],i)=>{
                 const angle = i*90 - 90;
-                const r = 48;
+                const r = 44; // Reduced from 48 to prevent cutting
                 const x = 50 + r*Math.cos(angle*Math.PI/180);
                 const y = 50 + r*Math.sin(angle*Math.PI/180);
                 return (
                   <div key={lbl} className="mono" style={{
                     position:'absolute',left:`${x}%`,top:`${y}%`,transform:'translate(-50%,-50%)',
-                    color:'var(--gold)',background:'var(--paper-2)',padding:'4px 8px'
+                    color:'var(--gold)',background:'var(--paper-2)',padding:'4px 8px',
+                    whiteSpace: 'nowrap',
+                    fontSize: '9px'
                   }}>{lbl}</div>
                 );
               })}
@@ -517,10 +505,18 @@ function Ritual(){
     ['03','85°C, not boiling','Let the kettle settle for sixty seconds after the boil. Boiling water bruises the bud.'],
     ['04','Three minutes','Steep covered. Pour clean. A second infusion will give you four further minutes of life.']
   ];
+  const scrollRef = useRef(null);
+  const scroll = (dir) => {
+    if (scrollRef.current) {
+      const scrollAmount = scrollRef.current.clientWidth * 0.8;
+      scrollRef.current.scrollBy({ left: dir === 'next' ? scrollAmount : -scrollAmount, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section id="brewing" style={{padding:'140px 0',background:'var(--paper)',position:'relative'}}>
+    <section id="brewing" className={styles.section} style={{background:'var(--paper)',position:'relative'}}>
       <div className="container">
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'end',marginBottom:80}}>
+        <div className={styles.ritualTop}>
           <div style={{maxWidth:620}}>
             <div className="mono" style={{color:'var(--gold)',marginBottom:18}}>IV · The Ritual</div>
             <h2 className="serif" style={{fontSize:60,lineHeight:1.04,margin:0,color:'var(--ink)',fontWeight:500,letterSpacing:'-0.02em'}}>
@@ -532,21 +528,30 @@ function Ritual(){
           </div>
         </div>
 
-        <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:0,borderTop:'1px solid var(--line-strong)',borderBottom:'1px solid var(--line-strong)'}}>
-          {steps.map(([n,t,d],i)=>(
-            <div key={n} style={{
-              padding:'40px 28px 44px',
-              borderRight: i<3 ? '1px solid var(--line)' : 'none',
-              minHeight:280
-            }}>
-              <div className="serif" style={{fontSize:18,color:'var(--gold)',fontStyle:'italic',marginBottom:36,fontWeight:500}}>· {n}</div>
-              <div className="serif" style={{fontSize:30,lineHeight:1.15,color:'var(--ink)',fontWeight:500,letterSpacing:'-0.015em',marginBottom:16}}>{t}</div>
-              <div style={{fontSize:14,lineHeight:1.65,color:'var(--ink-2)',fontWeight:300}}>{d}</div>
-            </div>
-          ))}
+        <div style={{position:'relative'}}>
+          <div className={styles.ritualGrid} ref={scrollRef}>
+            {steps.map(([n,t,d],i)=>(
+              <div key={n} className={styles.ritualStep} style={{
+                padding:'40px 28px 44px',
+                borderRight: i<3 ? '1px solid var(--line)' : 'none',
+                minHeight:280
+              }}>
+                <div className="serif" style={{fontSize:18,color:'var(--gold)',fontStyle:'italic',marginBottom:36,fontWeight:500}}>· {n}</div>
+                <div className="serif" style={{fontSize:30,lineHeight:1.15,color:'var(--ink)',fontWeight:500,letterSpacing:'-0.015em',marginBottom:16}}>{t}</div>
+                <div style={{fontSize:14,lineHeight:1.65,color:'var(--ink-2)',fontWeight:300}}>{d}</div>
+              </div>
+            ))}
+          </div>
+          
+          <button onClick={()=>scroll('prev')} className={`${styles.scrollArrow} ${styles.prevArrow}`} aria-label="Previous step">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button onClick={()=>scroll('next')} className={`${styles.scrollArrow} ${styles.nextArrow}`} aria-label="Next step">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
         </div>
 
-        <div style={{marginTop:40,display:'flex',justifyContent:'center',gap:48}}>
+        <div className={styles.ritualStats}>
           {[
             ['2.5g','per 180ml'],
             ['85°C','off the boil'],
@@ -581,7 +586,7 @@ function Awards(){
   const row = [...items, ...items];
   return (
     <section style={{padding:'40px 0',background:'var(--paper-3)',borderTop:'1px solid var(--line)',borderBottom:'1px solid var(--line)',overflow:'hidden'}}>
-      <div style={{display:'flex',gap:48,animation:'scroll 60s linear infinite',whiteSpace:'nowrap'}}>
+      <div style={{display:'flex',gap:48,animation:'scroll 25s linear infinite',whiteSpace:'nowrap'}}>
         {row.map((s,i)=>(
           <span key={i} className="mono" style={{color:'var(--ink)',fontSize:11.5,letterSpacing:'0.22em',flexShrink:0}}>
             {s} <span style={{color:'var(--gold)',marginLeft:48}}>·</span>
@@ -592,43 +597,7 @@ function Awards(){
   );
 }
 
-/* -------------------------------------------------- JOURNAL */
-function Journal(){
-  const posts = [
-    ['Notes from the Estate','On waiting for the bud to break','A diary kept across four spring mornings at 1,800 m, as the first leaf of 2026 begins to unfurl.','03.27.26'],
-    ['Field Study','The Tendong terroir, mapped','Why mist, slope, and the long shadow of Kanchenjunga shape a cup unlike anything south of it.','03.14.26'],
-    ['Ritual','Brewing First Pluck — a tasting','A side-by-side of three steeps, with timings and water temperatures we returned to.','03.02.26']
-  ];
-  return (
-    <section id="journal" style={{padding:'140px 0',background:'var(--paper)'}}>
-      <div className="container">
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'end',marginBottom:60}}>
-          <div>
-            <div className="mono" style={{color:'var(--gold)',marginBottom:18}}>V · Journal</div>
-            <h2 className="serif" style={{fontSize:54,lineHeight:1.04,margin:0,color:'var(--ink)',fontWeight:500,letterSpacing:'-0.02em'}}>
-              Dispatches from the <em style={{color:'var(--gold)'}}>garden</em>.
-            </h2>
-          </div>
-          <a href="#" style={{color:'var(--ink)',fontSize:12.5,letterSpacing:'0.18em',textTransform:'uppercase',
-            borderBottom:'1px solid var(--gold)',paddingBottom:4}}>Read the Journal →</a>
-        </div>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:32}}>
-          {posts.map(([k,t,d,date])=>(
-            <a key={t} href="#" style={{display:'block',padding:'32px 28px',
-              border:'1px solid var(--line)',background:'var(--paper-2)',
-              transition:'all 0.3s', cursor:'pointer'
-            }} onMouseEnter={e=>{e.currentTarget.style.borderColor='var(--gold)';e.currentTarget.style.background='var(--paper-3)'}} onMouseLeave={e=>{e.currentTarget.style.borderColor='var(--line)';e.currentTarget.style.background='var(--paper-2)'}}>
-              <div className="mono" style={{color:'var(--gold)',marginBottom:32}}>{k} · {date}</div>
-              <div className="serif" style={{fontSize:26,lineHeight:1.2,color:'var(--ink)',fontWeight:500,margin:'0 0 14px',letterSpacing:'-0.01em'}}>{t}</div>
-              <div style={{fontSize:14,lineHeight:1.6,color:'var(--ink-2)',fontWeight:300,marginBottom:24}}>{d}</div>
-              <div className="mono" style={{color:'var(--gold)'}}>Read · →</div>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+
 
 /* -------------------------------------------------- CTA */
 function CTA(){
@@ -647,12 +616,22 @@ function CTA(){
         <div className="mono" style={{color:'var(--gold)',margin:'40px 0 28px'}}>· Spring 2026 · Limited to 480 tins ·</div>
 
         <h2 className="serif" style={{
-          fontSize:'clamp(60px, 8vw, 124px)',lineHeight:0.95,margin:'0 auto 32px',
+          fontSize:'clamp(60px, 8vw, 124px)',lineHeight:0.95,margin:'0 auto 48px',
           color:'var(--ink)',fontWeight:500,letterSpacing:'-0.025em',maxWidth:1100
         }}>
           The season's first leaf, <br/>
           <em style={{color:'var(--gold)',fontWeight:500}}>now in your hands.</em>
         </h2>
+
+        <div style={{marginBottom: 64, display: 'flex', justifyContent: 'center', perspective: '1000px'}}>
+          <img src="/assets/first-pluck-pack-v2.png" alt="Temi Tea Packaging" style={{
+            height: 'clamp(280px, 25vw, 420px)',
+            width: 'auto',
+            filter: 'drop-shadow(0 40px 80px rgba(42,31,18,0.22))',
+            transform: 'rotate(-4deg) translateY(0px)',
+            transition: 'transform 0.4s ease'
+          }} />
+        </div>
 
         <p style={{fontSize:19,lineHeight:1.55,color:'var(--ink-2)',maxWidth:560,margin:'0 auto 48px',fontWeight:300}}>
           Each 100 g tin is sealed at the Temi factory and shipped within a week of pluck.
@@ -677,7 +656,7 @@ function CTA(){
         <div style={{marginTop:80,display:'flex',justifyContent:'center',gap:56,flexWrap:'wrap'}}>
           {[
             ['Ships within','5–7 days'],
-            ['Free shipping','orders over ₹1,200'],
+           // ['Free shipping','orders over ₹1,200'],
             ['Direct from','Temi Estate, Sikkim']
           ].map(([k,v])=>(
             <div key={k} style={{textAlign:'center'}}>
@@ -696,14 +675,31 @@ function Footer(){
   return (
     <footer style={{padding:'72px 0 48px',background:'var(--ink)',color:'var(--paper)',borderTop:'1px solid var(--line)'}}>
       <div className="container">
-        <div style={{display:'grid',gridTemplateColumns:'2fr 1fr 1fr 1fr',gap:48,marginBottom:56}}>
+        <div className={styles.footerGrid}>
           <div>
-            <div className="serif" style={{fontSize:34,color:'var(--gold-bright)',fontStyle:'italic',fontWeight:500,letterSpacing:'-0.01em',marginBottom:8}}>TemiTea</div>
+            <img src="/temitea.png" alt="Temi Tea Logo" style={{height: 48, width: 'auto', marginBottom: 12}} />
             <div className="mono" style={{color:'rgba(246,239,224,0.65)',marginBottom:20}}>The Taste of a Distant Saga</div>
-            <p style={{fontSize:13.5,lineHeight:1.6,color:'rgba(246,239,224,0.7)',maxWidth:340,fontWeight:300}}>
+            <p style={{fontSize:13.5,lineHeight:1.6,color:'rgba(246,239,224,0.7)',maxWidth:340,fontWeight:300, marginBottom: 40}}>
               Temi Tea Estate · P.O. Temi, Namchi · South Sikkim · India · 737126. The only tea estate of
               Sikkim. Government of Sikkim enterprise since 1969.
             </p>
+
+            <div style={{borderTop: '1px solid rgba(246,239,224,0.1)', paddingTop: 40}}>
+              <div className="mono" style={{color:'var(--gold-bright)',marginBottom:16, fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase'}}>Marketed by</div>
+              <div style={{display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16}}>
+                <div style={{background: '#fff', padding: '10px 14px', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                  <img src="/MRC_LOGO.png" alt="MRC Agrotech Logo" style={{height: 42, width: 'auto'}} />
+                </div>
+                <div className="serif" style={{fontSize:20, color:'var(--paper)', fontWeight:500}}>MRC Agrotech Ltd.</div>
+              </div>
+              <div className="mono" style={{fontSize: 11, color: 'var(--gold)', marginBottom: 12, letterSpacing: '0.05em'}}>BSE SCRIP: 540809 · MRCAGRO</div>
+              <div style={{fontSize:12.5, color:'rgba(246,239,224,0.6)', lineHeight:1.6, fontWeight: 300}}>
+                Block No. 404, 4th Floor, Sagar Tech Plaza,<br/>
+                Sakinaka, Andheri-Kurla Road, Andheri (E),<br/>
+                Mumbai, Maharashtra – 400072<br/>
+                <a href="mailto:info@mrcagro.com" style={{color:'var(--gold-bright)', textDecoration:'none', borderBottom: '1px solid rgba(247,189,57,0.3)', marginTop: 12, display: 'inline-block'}}>info@mrcagro.com</a>
+              </div>
+            </div>
           </div>
           {[
             ['Shop',['First Pluck','Second Flush','Autumn Flush','Green & White','Gift Tins']],
@@ -742,7 +738,6 @@ function App(){
       <Tasting/>
       <Ritual/>
       <Awards/>
-      <Journal/>
       <CTA/>
       <Footer/>
     </>
