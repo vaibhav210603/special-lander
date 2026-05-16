@@ -148,27 +148,15 @@ function ProductStage(){
         position:'absolute',
         top:'4%', left:'6%',
         zIndex:7,
-        width:120, height:120,
-        borderRadius:'50%',
-        background:'#2f5d3a',
-        color:'#f6ecd6',
+        width:140, height:140,
         display:'flex',alignItems:'center',justifyContent:'center',
-        boxShadow:'0 12px 30px rgba(42,31,18,0.25), 0 0 0 4px var(--paper)',
-        textAlign:'center'
+        filter:'drop-shadow(0 14px 28px rgba(42,31,18,0.18))'
       }}>
-        <svg viewBox="0 0 120 120" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
-          <defs>
-            <path id="orgRing" d="M 60 60 m -42 0 a 42 42 0 1 1 84 0 a 42 42 0 1 1 -84 0"/>
-          </defs>
-          <text fill="#f6ecd6" style={{fontFamily:'JetBrains Mono, monospace',fontSize:'8px',letterSpacing:'0.28em',fontWeight:600}}>
-            <textPath href="#orgRing" startOffset="0">{'SIKKIM TEA ✦ ORGANIC ✦ SIKKIM TEA ✦ ORGANIC ✦ '}</textPath>
-          </text>
-        </svg>
-        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" style={{position:'relative'}}>
-          <path d="M21 6 C 12 14, 10 26, 21 36 C 32 26, 30 14, 21 6 Z" fill="#f6ecd6"/>
-          <path d="M21 10 L21 32" stroke="#2f5d3a" strokeWidth="1.2"/>
-          <path d="M17 18 L21 22 M25 18 L21 22 M16 24 L21 28 M26 24 L21 28" stroke="#2f5d3a" strokeWidth="1"/>
-        </svg>
+        <img 
+          src="/product8__1_-removebg-preview.png" 
+          alt="Sikkim Organic Logo" 
+          style={{ width: '100%', height: 'auto', objectFit: 'contain' }} 
+        />
       </div>
 
       <div className="mono" style={{
