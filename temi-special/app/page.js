@@ -43,7 +43,7 @@ function Nav() {
   return (
     <nav className={"nav" + (scrolled ? " scrolled" : "")}>
       <div className="nav-brand">
-        <a href="#" className="nav-logo"><img src="/images/temi-logo.png" alt="Temi Tea — The Taste of a Distant Saga" /></a>
+        <a href="#" className="nav-logo"><img src="/temitea.png" alt="Temi Tea — The Taste of a Distant Saga" /></a>
       </div>
       <div className="nav-links">
         <a href="#provenance">Provenance</a>
@@ -57,7 +57,7 @@ function Nav() {
 }
 
 // ============ Hero ============
-function Hero({ titleA = 'The Taste of', titleEm = 'Distant', titleB = 'Saga.', showRing = true, showMarquee = true }) {
+function Hero({ titleA = 'The Taste of', titleEm = 'Distant', showRing = true, showMarquee = true }) {
   const imgRef = useRef(null);
   useEffect(() => {
     const onScroll = () => {
@@ -90,9 +90,10 @@ function Hero({ titleA = 'The Taste of', titleEm = 'Distant', titleB = 'Saga.', 
           </div>
           <h1 className="hero-title reveal d1">
             {titleA}<br />
-            a <em>{titleEm}</em><br />
-            {titleB}
-            <span className="small">— Temi Tea Special, Loose Leaf —</span>
+             <em>{titleEm}</em><br />
+          
+            <span className="small"> - Organic Orthodox Black Tea
+</span>
           </h1>
           <p className="hero-lede reveal d2">
             At 5,500 feet in the mist-draped Himalayas of Sikkim, India's most geographically protected estate tea is hand-plucked, chemical-free since 2008. Every cup carries the heritage of the last Himalayan kingdom.
@@ -157,15 +158,38 @@ function Stats() {
     { num: '1969', unit: '', label: 'Year Established' },
     { num: '2008', unit: '', label: 'Organic Since' },
   ];
+  
+  const [progress, setProgress] = useState(0);
+  const scrollRef = useRef(null);
+
+  const handleScroll = () => {
+    if (!scrollRef.current) return;
+    const el = scrollRef.current;
+    const scrollLeft = el.scrollLeft;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll > 0) {
+      setProgress((scrollLeft / maxScroll) * 100);
+    }
+  };
+
   return (
     <section className="stats">
-      <div className="stats-grid">
+      <div className="stats-grid" ref={scrollRef} onScroll={handleScroll}>
         {stats.map((s, i) => (
           <div className="stat reveal" style={{ transitionDelay: `${i * 80}ms` }} key={s.label}>
             <div className="num">{s.num}{s.unit && <span className="unit">{s.unit}</span>}</div>
             <div className="label">{s.label}</div>
           </div>
         ))}
+      </div>
+      <div className="stats-indicator">
+        <div className="stats-progress">
+          <div className="stats-progress-inner" style={{ transform: `scaleX(${progress / 100})` }}></div>
+        </div>
+        <div className="stats-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Swipe to explore
+        </div>
       </div>
     </section>
   );
@@ -235,8 +259,9 @@ function Provenance() {
   );
 }
 
-// ============ Features ============
 function Features() {
+  const [expanded, setExpanded] = useState(false);
+  
   const feats = [
     { num: '01', a: 'Fine ', b: 'Whole', c: ' Leaves', body: 'Crafted from carefully sorted whole-leaf grade — light in body, with a delicate complexity that distinguishes it from broken-grade blends. Each leaf hand-selected at the flush.' },
     { num: '02', a: 'High-', b: 'Altitude', c: ' Character', body: 'Cool mountain air at 5,500 feet slows the growth cycle, building polyphenol depth and a fruity, aromatic complexity that cannot be engineered at lower elevations.' },
@@ -253,6 +278,7 @@ function Features() {
     <svg key="4" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 21h8M12 17v4M7 3h10v6a5 5 0 0 1-10 0V3Z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/></svg>,
     <svg key="5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 21s-7-4-9-9c-1-3 1-7 5-7 2 0 3 1 4 3 1-2 2-3 4-3 4 0 6 4 5 7-2 5-9 9-9 9Z"/></svg>,
   ];
+
   return (
     <section className="features section-pad">
       <div className="container">
@@ -306,7 +332,7 @@ function Features() {
           </svg>
         </div>
 
-        <div className="feat-grid">
+        <div className={`feat-grid ${!expanded ? 'collapsed' : ''}`}>
           {feats.map((f, i) => (
             <div className="feat reveal" key={f.num} style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
               <div className="feat-num">— {f.num}</div>
@@ -316,6 +342,15 @@ function Features() {
             </div>
           ))}
         </div>
+
+        {!expanded && (
+          <div className="view-more-container">
+            <button className="btn-view-more" onClick={() => setExpanded(true)}>
+              View All Characteristics
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -549,6 +584,19 @@ function Tasting() {
 
 // ============ Brew Guide ============
 function Brew() {
+  const [progress, setProgress] = useState(0);
+  const scrollRef = useRef(null);
+
+  const handleScroll = () => {
+    if (!scrollRef.current) return;
+    const el = scrollRef.current;
+    const scrollLeft = el.scrollLeft;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll > 0) {
+      setProgress((scrollLeft / maxScroll) * 100);
+    }
+  };
+
   const steps = [
     {
       n: '01', title: 'Measure', em: 'the Leaf', meta: '2 – 2.5 g / cup',
@@ -589,7 +637,7 @@ function Brew() {
             </p>
           </div>
         </div>
-        <div className="brew-steps">
+        <div className="brew-steps" ref={scrollRef} onScroll={handleScroll}>
           {steps.map((s, i) => (
             <div className="step reveal" key={s.n} style={{ transitionDelay: `${i * 90}ms` }}>
               <div className="step-num">— {s.n}</div>
@@ -599,6 +647,15 @@ function Brew() {
               <p>{s.body}</p>
             </div>
           ))}
+        </div>
+        <div className="brew-indicator">
+          <div className="brew-progress">
+            <div className="brew-progress-inner" style={{ transform: `scaleX(${progress / 100})` }}></div>
+          </div>
+          <div className="brew-hint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            Swipe to explore
+          </div>
         </div>
       </div>
     </section>
@@ -629,9 +686,7 @@ function CTA() {
             </a>
             <a href="#" className="btn btn-ghost">Corporate &amp; Gifting</a>
           </div>
-          <div style={{ marginTop: 36, fontFamily:'JetBrains Mono, monospace', fontSize: 11, letterSpacing:'0.15em', textTransform:'uppercase', color: 'rgba(249, 241, 222, 0.5)' }}>
-            Also on · Amazon.in · Flipkart · Nature's Basket · Foodhall · Airport Retail
-          </div>
+          
         </div>
 
         <div className="cta-card reveal d2">
@@ -660,7 +715,7 @@ function Footer() {
       <div className="container">
         <div className="foot-grid">
           <div className="foot-brand">
-            <a href="#" className="foot-logo"><img src="/images/temi-logo.png" alt="Temi Tea" /></a>
+            <a href="#" className="foot-logo"><img src="/temitea.png" alt="Temi Tea" /></a>
             <p>India's only certified organic Himalayan estate tea, grown at 5,500 feet in Sikkim since 1969.</p>
             <div className="foot-seal">
               <img src="/images/sikkim-organic-badge.png" alt="Sikkim Tea Organic Certified" />
@@ -716,7 +771,7 @@ function App() {
     <>
       <Nav />
       <main>
-        <Hero titleA="The Taste of" titleEm="Distant" titleB="Saga." showRing={true} showMarquee={true} />
+        <Hero titleA="Temi Tea " titleEm="Special" showRing={true} showMarquee={true} />
         <Stats />
         <Provenance />
         <Features />
