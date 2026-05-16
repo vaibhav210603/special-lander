@@ -55,7 +55,7 @@ function Nav(){
             borderRadius:999,
             border:'1px solid var(--wine)',
             whiteSpace: 'nowrap'
-          }}>Order Special</a>
+          }}>Order Now</a>
         </div>
       </div>
     </nav>
